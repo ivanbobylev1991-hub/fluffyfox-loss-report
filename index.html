@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluffyFox — Отчёт по убыткам (Wildberries)</title>
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --panel-2:#fbfbfc; --ink:#1c2430; --muted:#6b7684;
+  --line:#e6e9ee; --accent:#c8321f; --accent-soft:#fbeae7; --amber:#c9861a;
+  --good:#2f7d5b; --bar1:#c8321f; --bar2:#e08a3c; --shadow:0 1px 3px rgba(20,30,45,.08),0 6px 24px rgba(20,30,45,.06);
+  --el:#3b6fb0; --kot:#8a5bb8;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12161c; --panel:#1a1f27; --panel-2:#1e242d; --ink:#e8ecf1; --muted:#9aa5b1;
+  --line:#2a323d; --accent:#f0654e; --accent-soft:#3a231f; --amber:#e6a94a;
+  --good:#5cbf90; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
+  --el:#6ea0e0; --kot:#b389e0;}
+}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1a1f27;--panel-2:#1e242d;--ink:#e8ecf1;--muted:#9aa5b1;--line:#2a323d;--accent:#f0654e;--accent-soft:#3a231f;--amber:#e6a94a;--good:#5cbf90;--shadow:0 1px 3px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);--el:#6ea0e0;--kot:#b389e0;}
+:root[data-theme="light"]{--bg:#f4f5f7;--panel:#fff;--panel-2:#fbfbfc;--ink:#1c2430;--muted:#6b7684;--line:#e6e9ee;--accent:#c8321f;--accent-soft:#fbeae7;--amber:#c9861a;--good:#2f7d5b;--shadow:0 1px 3px rgba(20,30,45,.08),0 6px 24px rgba(20,30,45,.06);--el:#3b6fb0;--kot:#8a5bb8;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;padding:32px 20px 80px}
+.wrap{max-width:1080px;margin:0 auto}
+.tabnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";white-space:nowrap}
+header.top{margin-bottom:24px}
+.brandline{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--amber));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px}
+.brandline b{font-size:15px;letter-spacing:.2px}
+.brandline span{color:var(--muted);font-size:13px}
+h1{font-size:26px;line-height:1.22;margin:0 0 8px;letter-spacing:-.4px}
+.sub{color:var(--muted);max-width:760px;margin:0}
+.sub b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 15px;box-shadow:var(--shadow)}
+.kpi .lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.kpi .val{font-size:26px;font-weight:750;letter-spacing:-.5px;line-height:1}
+.kpi .val small{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px}
+.kpi .meta{font-size:12.5px;color:var(--muted);margin-top:7px}
+.kpi.total{background:linear-gradient(135deg,var(--accent),#a8291a);border:none;color:#fff}
+.kpi.total .lab,.kpi.total .meta{color:rgba(255,255,255,.85)}
+.kpi.total .val small{color:rgba(255,255,255,.8)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.el{background:var(--el)} .dot.kot{background:var(--kot)}
+.note{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--amber);
+  border-radius:10px;padding:12px 15px;color:var(--muted);font-size:13.5px;margin:16px 0 4px}
+.note b{color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:26px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{appearance:none;border:none;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:14px;
+  padding:11px 16px;border-radius:9px 9px 0 0;cursor:pointer;position:relative;top:1px;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .c{font-size:12px;color:var(--muted);font-weight:600;margin-left:6px}
+.tab.active .c{color:var(--accent)}
+.viewhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:22px 0 12px;flex-wrap:wrap}
+.viewhead h2{font-size:17px;margin:0}
+.expandbtns{display:flex;gap:8px}
+.lnk{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-size:12.5px;
+  padding:5px 11px;border-radius:8px;cursor:pointer}
+.lnk:hover{color:var(--ink);border-color:var(--muted)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;box-shadow:var(--shadow);margin-bottom:18px}
+.chart h3{margin:0 0 14px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:650}
+.brow{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:12px;margin-bottom:10px}
+.brow .nm{font-size:13.5px;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{background:var(--panel-2);border-radius:6px;height:22px;overflow:hidden;position:relative}
+.bfill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--bar1),var(--bar2));min-width:2px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.brow .amt{font-size:13px;font-weight:650;text-align:right;min-width:118px}
+.brow .amt small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.groups{display:flex;flex-direction:column;gap:10px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+.ghead{display:grid;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.ghead:hover{background:var(--panel-2)}
+.ghead .caret{width:16px;color:var(--muted);transition:transform .2s;font-size:12px}
+.grp.open .caret{transform:rotate(90deg)}
+.ghead .gname{font-weight:700;font-size:15px}
+.ghead .gsub{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.ghead .gnum{text-align:right;font-weight:700;font-size:15px}
+.ghead .gnum small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.ghead .gpct{color:var(--muted);font-size:12px;font-weight:600;text-align:right}
+.gbody{display:none;border-top:1px solid var(--line)}
+.grp.open .gbody{display:block}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 16px;text-align:right;font-size:13.5px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:650;background:var(--panel-2)}
+th:first-child,td:first-child{text-align:left}
+tbody tr{border-top:1px solid var(--line)}
+tbody tr:hover{background:var(--panel-2)}
+td.art{font-weight:600}
+td.artwb{color:var(--muted);font-size:11.5px;font-weight:500}
+td.loss{font-weight:650;color:var(--accent)}
+td.muted{color:var(--muted)}
+.scroller{overflow-x:auto}
+.noprice{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.noprice .nphead{padding:15px 18px;border-left:3px solid var(--amber);background:var(--panel-2)}
+.noprice .nphead h2{margin:0 0 3px;font-size:16px}
+.noprice .nphead p{margin:0;color:var(--muted);font-size:13px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;
+  padding:2px 9px;border-radius:20px;margin-left:8px;vertical-align:middle}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7}
+.themebtn{position:fixed;top:16px;right:16px;z-index:9;appearance:none;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);border-radius:9px;width:38px;height:38px;cursor:pointer;font-size:16px;box-shadow:var(--shadow)}
+@media(max-width:820px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:22px}
+  .brow{grid-template-columns:96px 1fr;grid-template-areas:"nm bar" "amt amt"}
+  .brow .nm{grid-area:nm}.btrack{grid-area:bar}.brow .amt{grid-area:amt;text-align:left;min-width:0;margin-top:2px}
+  .brow .amt small{display:inline;margin-left:6px}
+}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<button class="themebtn" onclick="toggleTheme()" title="Тема">◐</button>
+<div class="wrap">
+  <header class="top">
+    <div class="brandline">
+      <div class="logo">FF</div>
+      <b>FluffyFox</b><span>· детская одежда · маркетплейс Wildberries</span>
+    </div>
+    <h1>Отчёт по убыткам от сгоревшего товара на складах Wildberries</h1>
+    <p class="sub">Стоимость утраченных остатков рассчитана как <b>количество × себестоимость</b> по каждому артикулу продавца.
+    Размеры одного артикула объединены; учтены только два сгоревших склада — <b>Электросталь</b> и <b>Котовск</b> (прочие склады и товары «в пути» в расчёт не входят).</p>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <div class="note" id="method"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <section id="view"></section>
+  <section class="noprice" id="noprice"></section>
+  <footer id="footer"></footer>
+</div>
+<script>
+const DATA = {"store": "FluffyFox", "logo": "FF", "file_ost": "FluffyFox остатки", "file_seb": "FluffyFox себестоимость", "predmety": [{"name": "Брюки", "el_units": 2190, "kot_units": 233, "el_loss": 1889190.0, "kot_loss": 182410.0, "total_loss": 2071600.0, "total_units": 2423, "arts": [{"art": "583/2зам-багги-син-В", "artwb": "1186464623", "cost": 890.0, "el": 878, "kot": 0, "el_loss": 781420.0, "kot_loss": 0.0}, {"art": "583/2зам-багги-черн-В", "artwb": "1186458039", "cost": 890.0, "el": 391, "kot": 1, "el_loss": 347990.0, "kot_loss": 890.0}, {"art": "452/2серый_клетка", "artwb": "147271628", "cost": 830.0, "el": 175, "kot": 5, "el_loss": 145250.0, "kot_loss": 4150.0}, {"art": "452/2синий", "artwb": "167949886", "cost": 830.0, "el": 130, "kot": 8, "el_loss": 107900.0, "kot_loss": 6640.0}, {"art": "583/2рез-серый-мкШLV", "artwb": "440598009", "cost": 760.0, "el": 136, "kot": 5, "el_loss": 103360.0, "kot_loss": 3800.0}, {"art": "452/2синий-мелкая-клетка", "artwb": "161652194", "cost": 850.0, "el": 119, "kot": 4, "el_loss": 101150.0, "kot_loss": 3400.0}, {"art": "589/2черный", "artwb": "438874750", "cost": 770.0, "el": 14, "kot": 78, "el_loss": 10780.0, "kot_loss": 60060.0}, {"art": "452/2синий_клетка", "artwb": "147271630", "cost": 830.0, "el": 72, "kot": 2, "el_loss": 59760.0, "kot_loss": 1660.0}, {"art": "589/2серый", "artwb": "438883700", "cost": 770.0, "el": 15, "kot": 56, "el_loss": 11550.0, "kot_loss": 43120.0}, {"art": "589/2синий", "artwb": "438883701", "cost": 770.0, "el": 13, "kot": 56, "el_loss": 10010.0, "kot_loss": 43120.0}, {"art": "452/2черный_мелкая_клетка", "artwb": "167900496", "cost": 830.0, "el": 64, "kot": 0, "el_loss": 53120.0, "kot_loss": 0.0}, {"art": "551/2 черный", "artwb": "301483214", "cost": 850.0, "el": 29, "kot": 2, "el_loss": 24650.0, "kot_loss": 1700.0}, {"art": "452/2черный_флис", "artwb": "175430299", "cost": 870.0, "el": 28, "kot": 0, "el_loss": 24360.0, "kot_loss": 0.0}, {"art": "452/2черный", "artwb": "167949890", "cost": 910.0, "el": 24, "kot": 1, "el_loss": 21840.0, "kot_loss": 910.0}, {"art": "452/2рез серый флис РVJ", "artwb": "544806498", "cost": 910.0, "el": 19, "kot": 5, "el_loss": 17290.0, "kot_loss": 4550.0}, {"art": "583/2рез-черный-мкШВ", "artwb": "421737114", "cost": 770.0, "el": 25, "kot": 1, "el_loss": 19250.0, "kot_loss": 770.0}, {"art": "583/2рез-синий-мкШВ", "artwb": "421737112", "cost": 770.0, "el": 13, "kot": 2, "el_loss": 10010.0, "kot_loss": 1540.0}, {"art": "452/2синий_флис", "artwb": "175427570", "cost": 870.0, "el": 8, "kot": 4, "el_loss": 6960.0, "kot_loss": 3480.0}, {"art": "551/2 серый", "artwb": "301483213", "cost": 850.0, "el": 10, "kot": 2, "el_loss": 8500.0, "kot_loss": 1700.0}, {"art": "513/2серый", "artwb": "207061381", "cost": 920.0, "el": 11, "kot": 0, "el_loss": 10120.0, "kot_loss": 0.0}, {"art": "513/2кофейный", "artwb": "207061382", "cost": 920.0, "el": 6, "kot": 1, "el_loss": 5520.0, "kot_loss": 920.0}, {"art": "452/2серый_клетка_флис", "artwb": "176129517", "cost": 830.0, "el": 5, "kot": 0, "el_loss": 4150.0, "kot_loss": 0.0}, {"art": "447/2черный", "artwb": "143533056", "cost": 850.0, "el": 3, "kot": 0, "el_loss": 2550.0, "kot_loss": 0.0}, {"art": "551/2 кофейный", "artwb": "301483211", "cost": 850.0, "el": 1, "kot": 0, "el_loss": 850.0, "kot_loss": 0.0}, {"art": "551/2 бежевый", "artwb": "301483212", "cost": 850.0, "el": 1, "kot": 0, "el_loss": 850.0, "kot_loss": 0.0}]}, {"name": "Джинсы", "el_units": 1472, "kot_units": 68, "el_loss": 1474410.0, "kot_loss": 70860.0, "total_loss": 1545270.0, "total_units": 1540, "arts": [{"art": "423/2черный", "artwb": "141185940", "cost": 1000.0, "el": 269, "kot": 9, "el_loss": 269000.0, "kot_loss": 9000.0}, {"art": "446/2черный", "artwb": "145288374", "cost": 950.0, "el": 151, "kot": 3, "el_loss": 143450.0, "kot_loss": 2850.0}, {"art": "446/2рез.баг/БП-черный", "artwb": "762343343", "cost": 880.0, "el": 148, "kot": 1, "el_loss": 130240.0, "kot_loss": 880.0}, {"art": "442/2СБ серый", "artwb": "307439859", "cost": 1000.0, "el": 111, "kot": 5, "el_loss": 111000.0, "kot_loss": 5000.0}, {"art": "592/2клеш.рез/т.серый", "artwb": "741055967", "cost": 1020.0, "el": 81, "kot": 4, "el_loss": 82620.0, "kot_loss": 4080.0}, {"art": "446/2рез.баг.К.т.-сер", "artwb": "912813445", "cost": 960.0, "el": 89, "kot": 1, "el_loss": 85440.0, "kot_loss": 960.0}, {"art": "442/2СБ светло-голубой", "artwb": "327374105", "cost": 1000.0, "el": 81, "kot": 4, "el_loss": 81000.0, "kot_loss": 4000.0}, {"art": "592/2черный", "artwb": "482215315", "cost": 970.0, "el": 86, "kot": 0, "el_loss": 83420.0, "kot_loss": 0.0}, {"art": "592/2 багги-т.синий", "artwb": "614727427", "cost": 1350.0, "el": 42, "kot": 0, "el_loss": 56700.0, "kot_loss": 0.0}, {"art": "592/2 палаццо-т.синий", "artwb": "614727426", "cost": 1300.0, "el": 40, "kot": 3, "el_loss": 52000.0, "kot_loss": 3900.0}, {"art": "442/2бахрома-голубой", "artwb": "298156427", "cost": 1250.0, "el": 39, "kot": 3, "el_loss": 48750.0, "kot_loss": 3750.0}, {"art": "442/2серый", "artwb": "145809505", "cost": 950.0, "el": 34, "kot": 2, "el_loss": 32300.0, "kot_loss": 1900.0}, {"art": "451/2голубой_бахрома", "artwb": "205659458", "cost": 1050.0, "el": 28, "kot": 3, "el_loss": 29400.0, "kot_loss": 3150.0}, {"art": "446/2трубыБП-черный", "artwb": "481847847", "cost": 910.0, "el": 32, "kot": 0, "el_loss": 29120.0, "kot_loss": 0.0}, {"art": "442/2 Ш-голубой", "artwb": "311960999", "cost": 1000.0, "el": 27, "kot": 2, "el_loss": 27000.0, "kot_loss": 2000.0}, {"art": "592/2 Рез.багги-голубой", "artwb": "739783562", "cost": 960.0, "el": 25, "kot": 1, "el_loss": 24000.0, "kot_loss": 960.0}, {"art": "446/2голубой", "artwb": "213103444", "cost": 950.0, "el": 24, "kot": 0, "el_loss": 22800.0, "kot_loss": 0.0}, {"art": "442/2СБ голубой", "artwb": "307439858", "cost": 1000.0, "el": 20, "kot": 0, "el_loss": 20000.0, "kot_loss": 0.0}, {"art": "446/2серый", "artwb": "143476833", "cost": 980.0, "el": 20, "kot": 0, "el_loss": 19600.0, "kot_loss": 0.0}, {"art": "423/2П-черный", "artwb": "464503487", "cost": 890.0, "el": 18, "kot": 0, "el_loss": 16020.0, "kot_loss": 0.0}, {"art": "592/2винтаж-синий", "artwb": "663841704", "cost": 1330.0, "el": 11, "kot": 1, "el_loss": 14630.0, "kot_loss": 1330.0}, {"art": "446/2 багги-серо-голубой", "artwb": "298143363", "cost": 1000.0, "el": 13, "kot": 2, "el_loss": 13000.0, "kot_loss": 2000.0}, {"art": "442/2серый стразы", "artwb": "307080116", "cost": 1000.0, "el": 11, "kot": 4, "el_loss": 11000.0, "kot_loss": 4000.0}, {"art": "446/2багги-черный", "artwb": "440356203", "cost": 1250.0, "el": 4, "kot": 5, "el_loss": 5000.0, "kot_loss": 6250.0}, {"art": "423/2серый", "artwb": "142106899", "cost": 900.0, "el": 12, "kot": 0, "el_loss": 10800.0, "kot_loss": 0.0}, {"art": "442/2голубой", "artwb": "142791970", "cost": 950.0, "el": 8, "kot": 3, "el_loss": 7600.0, "kot_loss": 2850.0}, {"art": "451/2бахрома-желто-голубой2к", "artwb": "317275253", "cost": 1000.0, "el": 10, "kot": 0, "el_loss": 10000.0, "kot_loss": 0.0}, {"art": "442/2 Ш-желто-синий", "artwb": "311961000", "cost": 1000.0, "el": 6, "kot": 1, "el_loss": 6000.0, "kot_loss": 1000.0}, {"art": "451/2серый", "artwb": "149189790", "cost": 1050.0, "el": 5, "kot": 1, "el_loss": 5250.0, "kot_loss": 1050.0}, {"art": "446/2 багги-сине-серый", "artwb": "694376970", "cost": 1230.0, "el": 4, "kot": 1, "el_loss": 4920.0, "kot_loss": 1230.0}, {"art": "446/2черный-флис", "artwb": "257393178", "cost": 970.0, "el": 4, "kot": 2, "el_loss": 3880.0, "kot_loss": 1940.0}, {"art": "592/2 Рез.баг/сине-зеленый", "artwb": "850444724", "cost": 960.0, "el": 4, "kot": 1, "el_loss": 3840.0, "kot_loss": 960.0}, {"art": "446/2 багги-серый", "artwb": "298161617", "cost": 1000.0, "el": 3, "kot": 1, "el_loss": 3000.0, "kot_loss": 1000.0}, {"art": "442/2голубой стразы", "artwb": "307080115", "cost": 1000.0, "el": 1, "kot": 2, "el_loss": 1000.0, "kot_loss": 2000.0}, {"art": "592/2клеш.рез/гол-зел", "artwb": "852936723", "cost": 960.0, "el": 1, "kot": 2, "el_loss": 960.0, "kot_loss": 1920.0}, {"art": "451/2голубой", "artwb": "145793520", "cost": 1050.0, "el": 2, "kot": 0, "el_loss": 2100.0, "kot_loss": 0.0}, {"art": "446/2серый_карман", "artwb": "217797976", "cost": 950.0, "el": 2, "kot": 0, "el_loss": 1900.0, "kot_loss": 0.0}, {"art": "446/2багги-тем.серый_б/к", "artwb": "619900917", "cost": 940.0, "el": 2, "kot": 0, "el_loss": 1880.0, "kot_loss": 0.0}, {"art": "423/2черный_флис", "artwb": "175445393", "cost": 930.0, "el": 2, "kot": 0, "el_loss": 1860.0, "kot_loss": 0.0}, {"art": "446/2багги-фл-черный", "artwb": "494707398", "cost": 1300.0, "el": 1, "kot": 0, "el_loss": 1300.0, "kot_loss": 0.0}, {"art": "449/2черный флис", "artwb": "176479652", "cost": 900.0, "el": 0, "kot": 1, "el_loss": 0.0, "kot_loss": 900.0}, {"art": "445/2серый", "artwb": "143474460", "cost": 630.0, "el": 1, "kot": 0, "el_loss": 630.0, "kot_loss": 0.0}]}, {"name": "Шорты", "el_units": 556, "kot_units": 29, "el_loss": 442610.0, "kot_loss": 21930.0, "total_loss": 464540.0, "total_units": 585, "arts": [{"art": "573/2голубой", "artwb": "404479534", "cost": 880.0, "el": 241, "kot": 13, "el_loss": 212080.0, "kot_loss": 11440.0}, {"art": "573/2рв-голубой", "artwb": "386389529", "cost": 880.0, "el": 140, "kot": 2, "el_loss": 123200.0, "kot_loss": 1760.0}, {"art": "573/2 рв.вар.т.-сер/б", "artwb": "1013172905", "cost": 650.0, "el": 89, "kot": 0, "el_loss": 57850.0, "kot_loss": 0.0}, {"art": "593/2черный", "artwb": "448031934", "cost": 610.0, "el": 27, "kot": 6, "el_loss": 16470.0, "kot_loss": 3660.0}, {"art": "573/2сине-желтый", "artwb": "998093849", "cost": 720.0, "el": 13, "kot": 4, "el_loss": 9360.0, "kot_loss": 2880.0}, {"art": "573/2темно-серый", "artwb": "386389528", "cost": 700.0, "el": 14, "kot": 1, "el_loss": 9800.0, "kot_loss": 700.0}, {"art": "456/2черный", "artwb": "157323747", "cost": 420.0, "el": 16, "kot": 0, "el_loss": 6720.0, "kot_loss": 0.0}, {"art": "582/2серый", "artwb": "405378924", "cost": 460.0, "el": 3, "kot": 1, "el_loss": 1380.0, "kot_loss": 460.0}, {"art": "456/2бежевый", "artwb": "157318715", "cost": 400.0, "el": 4, "kot": 0, "el_loss": 1600.0, "kot_loss": 0.0}, {"art": "582/2рез.вар.-т.сер/к", "artwb": "980169223", "cost": 480.0, "el": 3, "kot": 0, "el_loss": 1440.0, "kot_loss": 0.0}, {"art": "456/2пудровый", "artwb": "324455211", "cost": 420.0, "el": 2, "kot": 1, "el_loss": 840.0, "kot_loss": 420.0}, {"art": "593/2синий", "artwb": "448031935", "cost": 610.0, "el": 1, "kot": 1, "el_loss": 610.0, "kot_loss": 610.0}, {"art": "456/2молочный", "artwb": "157318718", "cost": 400.0, "el": 2, "kot": 0, "el_loss": 800.0, "kot_loss": 0.0}, {"art": "582/2хаки", "artwb": "405378925", "cost": 460.0, "el": 1, "kot": 0, "el_loss": 460.0, "kot_loss": 0.0}]}, {"name": "Брюки спортивные", "el_units": 278, "kot_units": 14, "el_loss": 177660.0, "kot_loss": 9610.0, "total_loss": 187270.0, "total_units": 292, "arts": [{"art": "626/2 рез.вар-т.-сер/3п", "artwb": "840147725", "cost": 740.0, "el": 40, "kot": 2, "el_loss": 29600.0, "kot_loss": 1480.0}, {"art": "626/2 варенка-т.-серый", "artwb": "808653817", "cost": 720.0, "el": 38, "kot": 2, "el_loss": 27360.0, "kot_loss": 1440.0}, {"art": "626/2 вар.клеш-т.-серый", "artwb": "1248613120", "cost": 700.0, "el": 41, "kot": 0, "el_loss": 28700.0, "kot_loss": 0.0}, {"art": "612/2 рез_NJR/черный", "artwb": "743845239", "cost": 520.0, "el": 49, "kot": 3, "el_loss": 25480.0, "kot_loss": 1560.0}, {"art": "612/2рез.вар.сер.N", "artwb": "924333140", "cost": 720.0, "el": 30, "kot": 2, "el_loss": 21600.0, "kot_loss": 1440.0}, {"art": "612/2 бп-черн_Т", "artwb": "684506060", "cost": 520.0, "el": 38, "kot": 0, "el_loss": 19760.0, "kot_loss": 0.0}, {"art": "612/2 черный_Т", "artwb": "808538787", "cost": 550.0, "el": 20, "kot": 0, "el_loss": 11000.0, "kot_loss": 0.0}, {"art": "612/2 рез.тр.вар-т.сер/3п", "artwb": "876279445", "cost": 740.0, "el": 10, "kot": 3, "el_loss": 7400.0, "kot_loss": 2220.0}, {"art": "612/2 рез_NJR/св.-серый", "artwb": "743845238", "cost": 520.0, "el": 5, "kot": 1, "el_loss": 2600.0, "kot_loss": 520.0}, {"art": "612/2 art_черн_Т", "artwb": "684506059", "cost": 500.0, "el": 5, "kot": 0, "el_loss": 2500.0, "kot_loss": 0.0}, {"art": "512/2черный-флис", "artwb": "551133752", "cost": 950.0, "el": 1, "kot": 1, "el_loss": 950.0, "kot_loss": 950.0}, {"art": "612/2 art-б-черный-фл", "artwb": "530860557", "cost": 710.0, "el": 1, "kot": 0, "el_loss": 710.0, "kot_loss": 0.0}]}, {"name": "Костюмы", "el_units": 150, "kot_units": 5, "el_loss": 115450.0, "kot_loss": 3820.0, "total_loss": 119270.0, "total_units": 155, "arts": [{"art": "568/2бежевый", "artwb": "373991120", "cost": 770.0, "el": 121, "kot": 2, "el_loss": 93170.0, "kot_loss": 1540.0}, {"art": "568/2черный", "artwb": "373991122", "cost": 770.0, "el": 21, "kot": 0, "el_loss": 16170.0, "kot_loss": 0.0}, {"art": "567/2молочный", "artwb": "369333013", "cost": 760.0, "el": 2, "kot": 2, "el_loss": 1520.0, "kot_loss": 1520.0}, {"art": "567/2розовый", "artwb": "369333014", "cost": 760.0, "el": 3, "kot": 1, "el_loss": 2280.0, "kot_loss": 760.0}, {"art": "568/2серый", "artwb": "373991121", "cost": 770.0, "el": 3, "kot": 0, "el_loss": 2310.0, "kot_loss": 0.0}]}, {"name": "Кофты", "el_units": 146, "kot_units": 3, "el_loss": 108600.0, "kot_loss": 2250.0, "total_loss": 110850.0, "total_units": 149, "arts": [{"art": "588/2черный", "artwb": "438558670", "cost": 750.0, "el": 56, "kot": 0, "el_loss": 42000.0, "kot_loss": 0.0}, {"art": "588/2синий", "artwb": "438558667", "cost": 750.0, "el": 29, "kot": 0, "el_loss": 21750.0, "kot_loss": 0.0}, {"art": "588/2темно-серый", "artwb": "438558669", "cost": 750.0, "el": 20, "kot": 3, "el_loss": 15000.0, "kot_loss": 2250.0}, {"art": "608/2полоска-синий", "artwb": "494137552", "cost": 700.0, "el": 12, "kot": 0, "el_loss": 8400.0, "kot_loss": 0.0}, {"art": "608/2полоска-серый", "artwb": "494137553", "cost": 700.0, "el": 10, "kot": 0, "el_loss": 7000.0, "kot_loss": 0.0}, {"art": "588/2серый", "artwb": "438558666", "cost": 750.0, "el": 9, "kot": 0, "el_loss": 6750.0, "kot_loss": 0.0}, {"art": "608/2шп-синий", "artwb": "496812634", "cost": 770.0, "el": 5, "kot": 0, "el_loss": 3850.0, "kot_loss": 0.0}, {"art": "608/2шп-капучино", "artwb": "496812636", "cost": 770.0, "el": 4, "kot": 0, "el_loss": 3080.0, "kot_loss": 0.0}, {"art": "608/2шп-серый", "artwb": "496812635", "cost": 770.0, "el": 1, "kot": 0, "el_loss": 770.0, "kot_loss": 0.0}]}, {"name": "Свитшоты", "el_units": 104, "kot_units": 1, "el_loss": 67600.0, "kot_loss": 650.0, "total_loss": 68250.0, "total_units": 105, "arts": [{"art": "479/2молочный", "artwb": "324451039", "cost": 650.0, "el": 88, "kot": 0, "el_loss": 57200.0, "kot_loss": 0.0}, {"art": "479/2белый", "artwb": "166403643", "cost": 650.0, "el": 16, "kot": 1, "el_loss": 10400.0, "kot_loss": 650.0}]}, {"name": "Блузки", "el_units": 88, "kot_units": 12, "el_loss": 54560.0, "kot_loss": 7440.0, "total_loss": 62000.0, "total_units": 100, "arts": [{"art": "480/2белый_стойка", "artwb": "166882268", "cost": 620.0, "el": 60, "kot": 1, "el_loss": 37200.0, "kot_loss": 620.0}, {"art": "480/2белый_воротник", "artwb": "166882271", "cost": 620.0, "el": 28, "kot": 11, "el_loss": 17360.0, "kot_loss": 6820.0}]}, {"name": "Водолазки", "el_units": 156, "kot_units": 27, "el_loss": 50540.0, "kot_loss": 9130.0, "total_loss": 59670.0, "total_units": 183, "arts": [{"art": "596/2молочный-др", "artwb": "450926998", "cost": 340.0, "el": 106, "kot": 26, "el_loss": 36040.0, "kot_loss": 8840.0}, {"art": "596/2белый-кр", "artwb": "450926999", "cost": 290.0, "el": 50, "kot": 1, "el_loss": 14500.0, "kot_loss": 290.0}]}, {"name": "Футболки", "el_units": 45, "kot_units": 6, "el_loss": 14930.0, "kot_loss": 2140.0, "total_loss": 17070.0, "total_units": 51, "arts": [{"art": "624/2_РН_красный", "artwb": "783303319", "cost": 330.0, "el": 19, "kot": 0, "el_loss": 6270.0, "kot_loss": 0.0}, {"art": "624/2_АЕ_белый", "artwb": "783303316", "cost": 330.0, "el": 14, "kot": 0, "el_loss": 4620.0, "kot_loss": 0.0}, {"art": "624/2_АЕ_черный", "artwb": "783303312", "cost": 330.0, "el": 3, "kot": 1, "el_loss": 990.0, "kot_loss": 330.0}, {"art": "624/2_РН_черный", "artwb": "783303317", "cost": 330.0, "el": 3, "kot": 0, "el_loss": 990.0, "kot_loss": 0.0}, {"art": "624/2_РН_бежевый", "artwb": "783303321", "cost": 330.0, "el": 3, "kot": 0, "el_loss": 990.0, "kot_loss": 0.0}, {"art": "624/2_РН_белый", "artwb": "783303318", "cost": 330.0, "el": 2, "kot": 1, "el_loss": 660.0, "kot_loss": 330.0}, {"art": "575/2белый", "artwb": "387582467", "cost": 410.0, "el": 0, "kot": 2, "el_loss": 0.0, "kot_loss": 820.0}, {"art": "575/2черный", "artwb": "387582468", "cost": 410.0, "el": 1, "kot": 0, "el_loss": 410.0, "kot_loss": 0.0}, {"art": "624/2_АЕ_бежевый", "artwb": "783303313", "cost": 330.0, "el": 0, "kot": 1, "el_loss": 0.0, "kot_loss": 330.0}, {"art": "624/2_РН_фисташка", "artwb": "783303320", "cost": 330.0, "el": 0, "kot": 1, "el_loss": 0.0, "kot_loss": 330.0}]}, {"name": "Костюмы спортивные", "el_units": 13, "kot_units": 1, "el_loss": 15750.0, "kot_loss": 990.0, "total_loss": 16740.0, "total_units": 14, "arts": [{"art": "566/2черно-белый", "artwb": "686619791", "cost": 990.0, "el": 9, "kot": 1, "el_loss": 8910.0, "kot_loss": 990.0}, {"art": "566/2серо-белый", "artwb": "768586207", "cost": 1710.0, "el": 4, "kot": 0, "el_loss": 6840.0, "kot_loss": 0.0}]}, {"name": "Толстовки", "el_units": 18, "kot_units": 4, "el_loss": 12900.0, "kot_loss": 2600.0, "total_loss": 15500.0, "total_units": 22, "arts": [{"art": "509/2черный_рисунок", "artwb": "205493188", "cost": 750.0, "el": 8, "kot": 0, "el_loss": 6000.0, "kot_loss": 0.0}, {"art": "509/2 флис-черный", "artwb": "523172498", "cost": 810.0, "el": 3, "kot": 1, "el_loss": 2430.0, "kot_loss": 810.0}, {"art": "509/2 зам-черный", "artwb": "548085084", "cost": 590.0, "el": 3, "kot": 1, "el_loss": 1770.0, "kot_loss": 590.0}, {"art": "509/2черный", "artwb": "255488587", "cost": 750.0, "el": 2, "kot": 0, "el_loss": 1500.0, "kot_loss": 0.0}, {"art": "547/2коричневый", "artwb": "256618809", "cost": 600.0, "el": 1, "kot": 1, "el_loss": 600.0, "kot_loss": 600.0}, {"art": "547/2зеленый", "artwb": "256618810", "cost": 600.0, "el": 1, "kot": 0, "el_loss": 600.0, "kot_loss": 0.0}, {"art": "547/2розовый", "artwb": "256618807", "cost": 600.0, "el": 0, "kot": 1, "el_loss": 0.0, "kot_loss": 600.0}]}, {"name": "Свитеры", "el_units": 23, "kot_units": 0, "el_loss": 14260.0, "kot_loss": 0.0, "total_loss": 14260.0, "total_units": 23, "arts": [{"art": "598/2штрих-какао", "artwb": "451838897", "cost": 620.0, "el": 16, "kot": 0, "el_loss": 9920.0, "kot_loss": 0.0}, {"art": "598/2line-капучино", "artwb": "451841542", "cost": 620.0, "el": 4, "kot": 0, "el_loss": 2480.0, "kot_loss": 0.0}, {"art": "598/2штрих-черный", "artwb": "451838895", "cost": 620.0, "el": 2, "kot": 0, "el_loss": 1240.0, "kot_loss": 0.0}, {"art": "598/2line-бежевый", "artwb": "451841541", "cost": 620.0, "el": 1, "kot": 0, "el_loss": 620.0, "kot_loss": 0.0}]}, {"name": "Лонгсливы", "el_units": 7, "kot_units": 13, "el_loss": 3360.0, "kot_loss": 6240.0, "total_loss": 9600.0, "total_units": 20, "arts": [{"art": "606/2белый", "artwb": "474507417", "cost": 480.0, "el": 1, "kot": 7, "el_loss": 480.0, "kot_loss": 3360.0}, {"art": "605/2черный", "artwb": "474497408", "cost": 480.0, "el": 1, "kot": 4, "el_loss": 480.0, "kot_loss": 1920.0}, {"art": "605/2белый", "artwb": "474497409", "cost": 480.0, "el": 4, "kot": 0, "el_loss": 1920.0, "kot_loss": 0.0}, {"art": "606/2черный", "artwb": "474512457", "cost": 480.0, "el": 1, "kot": 2, "el_loss": 480.0, "kot_loss": 960.0}]}, {"name": "Футболки-поло", "el_units": 9, "kot_units": 2, "el_loss": 5730.0, "kot_loss": 780.0, "total_loss": 6510.0, "total_units": 11, "arts": [{"art": "590/2белый", "artwb": "438925138", "cost": 760.0, "el": 6, "kot": 0, "el_loss": 4560.0, "kot_loss": 0.0}, {"art": "586/2белый", "artwb": "438305614", "cost": 390.0, "el": 3, "kot": 2, "el_loss": 1170.0, "kot_loss": 780.0}]}, {"name": "Сарафаны", "el_units": 7, "kot_units": 0, "el_loss": 4704.0, "kot_loss": 0.0, "total_loss": 4704.0, "total_units": 7, "arts": [{"art": "618/2розовый", "artwb": "687065746", "cost": 672.0, "el": 4, "kot": 0, "el_loss": 2688.0, "kot_loss": 0.0}, {"art": "618/2белый", "artwb": "687065745", "cost": 672.0, "el": 3, "kot": 0, "el_loss": 2016.0, "kot_loss": 0.0}]}], "no_price": [], "totals": {"el_units": 5262, "kot_units": 418, "el_loss": 4452254.0, "kot_loss": 320850.0, "total_units": 5680, "total_loss": 4773104.0, "np_el_units": 0, "np_kot_units": 0}, "n_arts": 144, "n_predmety": 16};
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+const num = n => n.toLocaleString('ru-RU');
+const plur = (n,f) => { const a=Math.abs(n)%100, b=a%10;
+  const w = (a>10&&a<20)?f[2] : (b>1&&b<5)?f[1] : (b===1)?f[0] : f[2];
+  return num(n)+' '+w; };
+const nArt = n => plur(n,['артикул','артикула','артикулов']);
+const nPr  = n => plur(n,['предмет','предмета','предметов']);
+const T = DATA.totals;
+
+document.getElementById('kpis').innerHTML = `
+  <div class="kpi total">
+    <div class="lab">Общий убыток</div>
+    <div class="val tabnum">${rub(T.total_loss)}</div>
+    <div class="meta">${num(T.total_units)} ед. товара · ${nPr(DATA.n_predmety)} · ${nArt(DATA.n_arts)}</div>
+  </div>
+  <div class="kpi">
+    <div class="lab"><span class="dot el"></span>Склад Электросталь</div>
+    <div class="val tabnum">${rub(T.el_loss)}</div>
+    <div class="meta">${num(T.el_units)} ед. · ${T.total_loss?(T.el_loss/T.total_loss*100).toFixed(1):0}% убытка</div>
+  </div>
+  <div class="kpi">
+    <div class="lab"><span class="dot kot"></span>Склад Котовск</div>
+    <div class="val tabnum">${rub(T.kot_loss)}</div>
+    <div class="meta">${num(T.kot_units)} ед. · ${T.total_loss?(T.kot_loss/T.total_loss*100).toFixed(1):0}% убытка</div>
+  </div>
+  <div class="kpi">
+    <div class="lab">Средняя себестоимость</div>
+    <div class="val tabnum">${T.total_units?rub(T.total_loss/T.total_units):'—'}<small>/ед.</small></div>
+    <div class="meta">по оценённым позициям</div>
+  </div>`;
+
+const np = DATA.no_price;
+const npU = T.np_el_units + T.np_kot_units;
+document.getElementById('method').innerHTML =
+  `<b>Методика.</b> Себестоимость взята из файла «${DATA.file_seb}» и одинакова для всех размеров внутри артикула. `+
+  (np.length ? `<b>${nArt(np.length)}</b> (${num(npU)} ед.) не имеют себестоимости в исходном файле — они вынесены в отдельный блок ниже и <b>не включены</b> в сумму убытков. `
+             : ``)+
+  `Учтены только склады Электросталь и Котовск; позиции с нулевым остатком на них в расчёт не попадают.`;
+
+const VIEWS = [
+  {id:'both', label:'Обе площадки', c:rub(T.total_loss)},
+  {id:'el',   label:'Электросталь', c:rub(T.el_loss)},
+  {id:'kot',  label:'Котовск',      c:rub(T.kot_loss)},
+];
+let current='both';
+const tabsEl=document.getElementById('tabs');
+tabsEl.innerHTML=VIEWS.map(v=>`<button class="tab ${v.id==current?'active':''}" data-v="${v.id}">${v.label}<span class="c tabnum">${v.c}</span></button>`).join('');
+tabsEl.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{current=b.dataset.v;
+  tabsEl.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.v===current));render();});
+
+function lossOf(p,m){return m==='el'?p.el_loss:m==='kot'?p.kot_loss:p.total_loss;}
+function unitsOf(p,m){return m==='el'?p.el_units:m==='kot'?p.kot_units:p.total_units;}
+function artLoss(a,m){return m==='el'?a.el_loss:m==='kot'?a.kot_loss:(a.el_loss+a.kot_loss);}
+function artUnits(a,m){return m==='el'?a.el:m==='kot'?a.kot:(a.el+a.kot);}
+
+function render(){
+  const m=current;
+  const preds=DATA.predmety.map(p=>({...p})).filter(p=>lossOf(p,m)>0).sort((a,b)=>lossOf(b,m)-lossOf(a,m));
+  const grand=preds.reduce((s,p)=>s+lossOf(p,m),0);
+  const gu=preds.reduce((s,p)=>s+unitsOf(p,m),0);
+  const max=Math.max(...preds.map(p=>lossOf(p,m)),1);
+  const label=m==='el'?'складе Электросталь':m==='kot'?'складе Котовск':'обоих складах';
+
+  let html=`<div class="viewhead">
+     <div><h2>Убытки по предметам и артикулам — на ${label}</h2></div>
+     <div class="expandbtns">
+       <button class="lnk" onclick="toggleAll(true)">Развернуть всё</button>
+       <button class="lnk" onclick="toggleAll(false)">Свернуть всё</button>
+     </div>
+   </div>`;
+  html+=`<div class="chart"><h3>Структура убытка по предметам · итого ${rub(grand)} · ${num(gu)} ед.</h3>`;
+  preds.forEach(p=>{
+    const l=lossOf(p,m), w=(l/max*100);
+    html+=`<div class="brow"><div class="nm" title="${p.name}">${p.name}</div>
+      <div class="btrack"><div class="bfill" style="width:${w}%"></div></div>
+      <div class="amt tabnum">${rub(l)}<small>${num(unitsOf(p,m))} ед. · ${(l/grand*100).toFixed(1)}%</small></div></div>`;
+  });
+  html+=`</div>`;
+  const cols = m==='both'
+    ? `<th>Артикул</th><th>Себест.</th><th>ЭлСт, шт</th><th>Убыток ЭлСт</th><th>Кт, шт</th><th>Убыток Кт</th><th>Итого убыток</th>`
+    : `<th>Артикул</th><th>Себест.</th><th>Кол-во, шт</th><th>Убыток</th>`;
+  html+=`<div class="groups">`;
+  const gTemplate='grid-template-columns:1fr auto auto auto;';
+  preds.forEach((p,i)=>{
+    const l=lossOf(p,m);
+    html+=`<div class="grp" data-i="${i}">
+      <div class="ghead" style="${gTemplate}" onclick="this.parentNode.classList.toggle('open')">
+        <div><span class="caret">▶</span> <span class="gname">${p.name}</span>
+             <div class="gsub">${nArt(p.arts.filter(a=>artUnits(a,m)>0).length)} · ${num(unitsOf(p,m))} ед.</div></div>
+        <div class="gpct">${(l/grand*100).toFixed(1)}%</div>
+        <div class="gnum tabnum">${rub(l)}<small>убыток</small></div>
+      </div>
+      <div class="gbody"><div class="scroller"><table><thead><tr>${cols}</tr></thead><tbody>`;
+    const arts=p.arts.filter(a=>artUnits(a,m)>0).sort((a,b)=>artLoss(b,m)-artLoss(a,m));
+    arts.forEach(a=>{
+      if(m==='both'){
+        html+=`<tr><td class="art">${a.art}${a.artwb?` <span class="artwb">· WB ${a.artwb}</span>`:''}</td>
+          <td class="muted tabnum">${rub(a.cost)}</td>
+          <td class="tabnum">${a.el?num(a.el):'—'}</td>
+          <td class="tabnum ${a.el?'':'muted'}">${a.el?rub(a.el_loss):'—'}</td>
+          <td class="tabnum">${a.kot?num(a.kot):'—'}</td>
+          <td class="tabnum ${a.kot?'':'muted'}">${a.kot?rub(a.kot_loss):'—'}</td>
+          <td class="loss tabnum">${rub(a.el_loss+a.kot_loss)}</td></tr>`;
+      } else {
+        html+=`<tr><td class="art">${a.art}${a.artwb?` <span class="artwb">· WB ${a.artwb}</span>`:''}</td>
+          <td class="muted tabnum">${rub(a.cost)}</td>
+          <td class="tabnum">${num(artUnits(a,m))}</td>
+          <td class="loss tabnum">${rub(artLoss(a,m))}</td></tr>`;
+      }
+    });
+    html+=`</tbody></table></div></div></div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('view').innerHTML=html;
+}
+function toggleAll(open){document.querySelectorAll('#view .grp').forEach(g=>g.classList.toggle('open',open));}
+
+(function(){
+  if(!np.length){document.getElementById('noprice').style.display='none';return;}
+  let rows=np.map(x=>`<tr><td class="art">${x.art}${x.artwb?` <span class="artwb">· WB ${x.artwb}</span>`:''}</td>
+     <td class="muted">${x.predmet}</td><td class="tabnum">${x.el?num(x.el):'—'}</td>
+     <td class="tabnum">${x.kot?num(x.kot):'—'}</td><td class="tabnum">${num(x.el+x.kot)}</td></tr>`).join('');
+  document.getElementById('noprice').innerHTML=`
+    <div class="nphead"><h2>Артикулы без себестоимости <span class="badge">${nArt(np.length)} · ${num(T.np_el_units+T.np_kot_units)} ед.</span></h2>
+      <p>По этим артикулам в файле себестоимости значение не заполнено, поэтому убыток не рассчитан. Пришлите себестоимость — добавлю их в отчёт.</p></div>
+    <div class="scroller"><table><thead><tr><th>Артикул</th><th>Предмет</th><th>ЭлСт, шт</th><th>Кт, шт</th><th>Всего, шт</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+})();
+
+document.getElementById('footer').innerHTML=`Отчёт подготовлен на основе файлов «${DATA.file_ost}» и «${DATA.file_seb}». `+
+  `Учтены только сгоревшие склады Wildberries — Электросталь и Котовск. Все суммы в рублях.`;
+function toggleTheme(){const r=document.documentElement;
+  const cur=r.getAttribute('data-theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  r.setAttribute('data-theme',cur==='dark'?'light':'dark');}
+render();
+</script>
+</body>
+</html>
